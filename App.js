@@ -1,20 +1,26 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
 
-export default function App() {
+import HomeScreen from './src/screens/HomeScreen';
+import moment from './src/screens/moment';
+import { SafeAreaView, StatusBar } from 'react-native';
+
+const Stack = createStackNavigator();
+
+const App = () => {
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaView style={{ flex: 1 }}>
+      <StatusBar style={{ backgroundColor: '#FF6584' }} />
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen name="Momento" component={HomeScreen} options={{ headerShown: true, headerStyle: { backgroundColor: '#FF6584', textAlign: 'center', fontSize: 24, fontWeight: 'bold', paddingTop: 10, paddingBottom: 24 }, headerTitleAlign: 'center', headerTitleStyle: { color: '2E2E2E' } }} />
+          <Stack.Screen name="Add Moment" component={moment} options={{ headerShown: true, headerStyle: { backgroundColor: '#FF6584', textAlign: 'center', fontSize: 24, fontWeight: 'bold', paddingTop: 10, paddingBottom: 24 }, headerTitleAlign: 'center', headerTitleStyle: { color: '2E2E2E' }, headerTintColor: '2E2E2E' }} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </SafeAreaView>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default App;
